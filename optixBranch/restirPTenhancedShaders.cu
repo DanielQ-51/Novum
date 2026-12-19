@@ -1143,10 +1143,6 @@ extern "C" __global__ void __raygen__restirTemporalForward() {
             hist_rcPrimID, hist_rcInstanceID, hist_rcBarycentrics, hist_rcWi, hist_rcRadiance,
             hist_cachedNeePdf, hist_cachedJacobianDenom
         );
-
-        if (fwdResult.isValid && fwdResult.new_cached_jacobian < EPSILON3) {
-            fwdResult = {false, f3(0), 0.0f, 0.0f};
-        }
     } else {
         fwdResult = {false, f3(0), 0.0f, 0.0f};
     }
@@ -1172,8 +1168,8 @@ extern "C" __global__ void __raygen__restirTemporalBackwardResolve() {
     if (historyIdx == 0xFFFFFFFFu)
         return; // no valid history
 
-    // fwd_isValid was not stored: the forward path guarantees isValid <=> ncj >= EPSILON3.
-    fwdResult.isValid = (fwdResult.new_cached_jacobian >= EPSILON3);
+    // Invalid shifts store zero. Valid reconnections can have very small positive densities.
+    fwdResult.isValid = (fwdResult.new_cached_jacobian > 0.0f);
 
     int2 historyCoord = make_int2((int)(historyIdx % params.w), (int)(historyIdx / params.w));
 
@@ -1289,7 +1285,7 @@ extern "C" __global__ void __raygen__restirTemporalBackwardResolve() {
         if (isnan(W_final) || isinf(W_final)) W_final = 0.0f;
 
         if (curr_M == 0 || W_final == 0.0f) {
-            restir.reservoir.setPathFlags(pixelIdx, packPathFlags(1, 0, 0, 0));
+            restir.reservoir.setPathFlags(pixelIdx, packPathFlags(new_M, 0, 0, 0));
             restir.reservoir.setW_noCS(pixelIdx, 0.0f);
             restir.reservoir.setCachedJacobian(pixelIdx, -1.0f);
             restir.reservoir.setF(pixelIdx, 0u);

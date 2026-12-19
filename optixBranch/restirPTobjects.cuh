@@ -653,9 +653,8 @@ __host__ inline void* allocateShiftResultBuffer(ShiftResultBuffer& r, uint32_t n
 // Carries the temporal forward-shift result across the two-launch split (fwd launch -> bwd/
 // resolve launch). 1 uint4 (16B) per pixel, RGB9E5 contribution like the rest of the engine.
 // x = history pixel index, with 0xFFFFFFFF as the "no valid history" sentinel (real indices
-// never reach it: max is w*h-1). fwd_isValid is NOT stored: the forward path guarantees
-// isValid <=> new_cached_jacobian >= EPSILON3 (invalid always sets it to 0), so the resolve
-// launch derives it. historyCoord is reconstructed from the index via % w and / w.
+// never reach it: max is w*h-1). A positive new_cached_jacobian identifies a valid shift.
+// Invalid shifts store zero. historyCoord is reconstructed from the index via % w and / w.
 struct TemporalFwdBuffer {
     uint4* __restrict__ buffer; // 1 uint4 per pixel
 

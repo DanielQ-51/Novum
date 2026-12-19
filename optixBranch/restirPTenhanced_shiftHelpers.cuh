@@ -806,6 +806,7 @@ __device__ __forceinline__ inline ShiftResult perform_reconnection_unified(
     float3 xkminus1_outDirLocal = toLocal(xkminus1_to_xk_direction_normalized, xkminus1_normal);
 
     const bool xkminus1NonDelta = !params.shadeContext.materials[xkminus1_materialID].isSpecular;
+    if (!xkminus1NonDelta) return {false, f3(0), 0.0f, 0.0f};
 
     // k=d + nee is the only case where the outgoing direction at x_k-1 was NOT bsdf-sampled
     // (it is the nee connection), so it is evaluated marginally and consumes no rng.

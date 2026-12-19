@@ -17,7 +17,7 @@
 // Master switch for device side debug instrumentation.
 // Host side prints (timings, memory usage) are deliberately not gated.
 #ifndef DEBUG_MODE
-#define DEBUG_MODE 1
+#define DEBUG_MODE 0
 #endif
 
 // Technique-profiling suite. When 1, initRender routes to launchProfile instead
@@ -29,11 +29,11 @@
 #endif
 
 #ifndef SAVE_SEQUENCE
-#define SAVE_SEQUENCE 1
+#define SAVE_SEQUENCE 0
 #endif
 
 #ifndef SAVE_FOR_VIDEO
-#define SAVE_FOR_VIDEO 1
+#define SAVE_FOR_VIDEO 0
 #endif
 
 #ifndef ACCUMULATE_FRAMES
@@ -49,7 +49,7 @@
 #endif
 
 #ifndef TEMPORAL_SKIP_REVERSE_SHIFT
-#define TEMPORAL_SKIP_REVERSE_SHIFT 1
+#define TEMPORAL_SKIP_REVERSE_SHIFT 0
 #endif
 
 #ifndef CAMERA_MOVES

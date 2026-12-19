@@ -296,7 +296,8 @@ __host__ void launch_restir (
 #else
     //TurntableCameraAnimation animation = TurntableCameraAnimation(f3(0.0f, 0.0f, -1.5f), 6.5f, -0.36f, 90.0f, 0.0f);
 #endif
-    LinearCameraAnimation animation = LinearCameraAnimation(commonParams.camera.cameraOrigin, f3(commonParams.camera.xRot, commonParams.camera.yRot, commonParams.camera.zRot), f3(0, 0.00f, 3.00f / 30.0f) ,f3());
+    //LinearCameraAnimation animation = LinearCameraAnimation(commonParams.camera.cameraOrigin, f3(commonParams.camera.xRot, commonParams.camera.yRot, commonParams.camera.zRot), f3(0, 0.00f, 3.00f / 30.0f) ,f3());
+    LinearCameraAnimation animation = LinearCameraAnimation(commonParams.camera.cameraOrigin, f3(commonParams.camera.xRot, commonParams.camera.yRot, commonParams.camera.zRot), f3(0, 0.00f, 0.f) ,f3());
     
 
     float3 startOrigin = make_float3(commonParams.camera.cameraOrigin.x, 1.59222f, commonParams.camera.cameraOrigin.z);
@@ -413,7 +414,7 @@ __host__ void launch_restir (
         // spatial+resolve (or display), plus temporal-history ping-pong. The
         // frameStart/frameStop events below bracket exactly this call.
         renderFrameRestir(engineState, allParams, d_params, gridSize, blockSize, frame, stream);
-
+        
 #if EQUAL_TIME_COMPARE == 1
         // End of the ReSTIR render work for this frame. Everything after this
         // (BMP save, host copy) is CPU/IO and is deliberately excluded from the

@@ -1068,7 +1068,7 @@ extern "C" __global__ void __raygen__restirTemporalReuse() {
         if (isnan(W_final) || isinf(W_final)) W_final = 0.0f;
 
         if (curr_M == 0 || W_final == 0.0f) {
-            restir.reservoir.saveReservoirGatedOut(pixelIdx, packPathFlags(1, 0, 0, 0), 0.0f);
+            restir.reservoir.setPathFlags(pixelIdx, packPathFlags(new_M, 0, 0, 0));
         } else {
             // Only M and W change (both necessary partial updates; F/geo/jacobian kept).
             restir.reservoir.setPathFlags(pixelIdx, packPathFlags(new_M, curr_pathLength, curr_rcVertexIndex, curr_type));
